@@ -3,46 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090c">
-<meta name="description" content="JARVIS personal assistant dashboard">
+<meta name="theme-color" content="#050609">
+<meta name="description" content="JARVIS personal intelligence system">
 <link rel="manifest" href="manifest.webmanifest">
-<title>J.A.R.V.I.S. — Personal Assistant</title>
+<title>J.A.R.V.I.S. — Personal Intelligence System</title>
 <style>
-:root{--bg:#08090c;--panel:#111318;--panel2:#171a20;--line:#383d46;--muted:#9da3ad;--white:#f4f5f7;--red:#ff303b;--red2:#a90d1b;--green:#6bd69a}
-*{box-sizing:border-box}html{background:var(--bg);color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 50% 5%,#241015 0,#0b0c10 36%,#07080a 75%);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-button,a,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:720px;margin:0 auto;padding:18px 0 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:22px;font-weight:800;letter-spacing:.19em}.sub{font-size:10px;letter-spacing:.18em;color:var(--muted)}.status{border:1px solid #355a45;color:#8ce2ad;border-radius:30px;padding:6px 10px;font-size:10px;letter-spacing:.12em}
-.core{position:relative;margin:22px auto 12px;max-width:440px;min-height:280px;display:grid;place-items:center;overflow:hidden;border:1px solid #30333a;border-radius:24px;background:linear-gradient(145deg,#111217aa,#08090cdd);box-shadow:0 0 45px #c1162520,inset 0 0 35px #fff06}
-.core:before,.core:after{content:"";position:absolute;inset:14px;border:1px solid #d9dce51b;border-radius:18px;pointer-events:none}.core:after{inset:27px;border-style:dashed;opacity:.45;animation:rotate 50s linear infinite}
-.scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#e7e9ef88,#ff384488,transparent);top:10%;animation:scan 6s ease-in-out infinite;opacity:.55}
-.brain{width:min(72vw,270px);height:auto;filter:drop-shadow(0 0 16px #ff273c65);animation:pulse 4s ease-in-out infinite;z-index:1}
-.core-label{position:absolute;bottom:17px;text-align:center;z-index:2}.core-label strong{display:block;letter-spacing:.2em;font-size:12px}.core-label span{font-size:9px;letter-spacing:.18em;color:var(--muted)}
-.core{background:radial-gradient(ellipse at 50% 48%,#240b11 0,#101116 47%,#08090c 100%)}\n@keyframes scan{0%,100%{top:8%;opacity:0}20%,75%{opacity:.6}50%{top:88%}}@keyframes pulse{0%,100%{filter:drop-shadow(0 0 10px #ff273c45)}50%{filter:drop-shadow(0 0 25px #ff273c99)}}@keyframes rotate{to{transform:rotate(360deg)}}
-.greeting{text-align:center;margin:16px 0 20px}.greeting h1{font-size:20px;letter-spacing:.12em;margin:0 0 4px}.greeting p{color:var(--muted);font-size:11px;letter-spacing:.1em;margin:0}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;font-size:11px;letter-spacing:.17em;color:#c6c9d0}.section-title small{color:var(--muted);letter-spacing:.05em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#171a20,#101216);border:1px solid #30343c;border-radius:16px;padding:14px;min-height:104px;text-decoration:none;display:flex;flex-direction:column;gap:7px;transition:border-color .2s,transform .2s}.tile:active{transform:scale(.985);border-color:#a52b36}.tile .ico{font-size:21px;color:#f0f1f4}.tile b{font-size:14px}.tile small{color:var(--muted);font-size:11px}.pill{font-size:9px;letter-spacing:.1em;color:#8ce2ad}.pill.pending{color:#f1c477}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{background:#171a20;border:1px solid #454952;border-radius:13px;padding:13px 10px;text-align:left;font-weight:600;font-size:12px}.action:active{background:#272a32}.action span{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:3px}
-.command{display:flex;gap:8px;background:#111318;border:1px solid #444954;padding:7px;border-radius:14px}.command input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:7px;font-size:13px}.command button,.primary{border:1px solid #a82734;background:linear-gradient(135deg,#c61f30,#7f111e);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700}
-.nav{position:sticky;bottom:8px;margin:20px auto 0;display:flex;justify-content:space-around;gap:4px;padding:8px;background:#111318ed;border:1px solid #373b44;border-radius:17px;backdrop-filter:blur(14px)}.nav button{flex:1;background:transparent;border:0;color:#aeb3bd;padding:8px 4px;border-radius:10px;font-size:10px}.nav button.active{background:#3b151b;color:#fff}.nav span{display:block;font-size:17px;margin-bottom:2px}
-.panel{background:#111318;border:1px solid #333842;border-radius:16px;padding:15px;margin-top:10px}.panel p{color:var(--muted);font-size:12px;margin:6px 0 0}.hidden{display:none}.foot{text-align:center;color:#737984;font-size:9px;letter-spacing:.12em;margin:18px 0}
-.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#242831;border:1px solid #555b66;padding:10px 14px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}.toast.show{opacity:1}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.core{min-height:330px}}
+:root{--bg:#050609;--panel:#101217;--line:#343943;--muted:#a5a9b2;--white:#f4f5f7;--red:#ff263b;--green:#70e6a5}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 5%,#260b12 0,transparent 38%),#050609;color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a,input{font:inherit}
+.shell{max-width:760px;margin:0 auto;padding:22px 0 34px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 22px}
+.brand{font-weight:800;font-size:clamp(22px,6vw,31px);letter-spacing:.22em;white-space:nowrap}
+.tagline{color:#a9abb2;font-size:10px;letter-spacing:.22em;margin-top:4px}
+.ready{border:1px solid #397d59;border-radius:40px;color:#7ce9a9;padding:9px 12px;font-size:10px;letter-spacing:.13em;line-height:1.5;min-width:128px;text-align:center}
+.core{position:relative;width:100%;overflow:hidden;border:1px solid #50545e;border-radius:25px;padding:8px;background:linear-gradient(145deg,#111319,#06070a);box-shadow:0 0 40px #d10c2420,inset 0 0 24px #fff08}
+.core:before{content:"";position:absolute;inset:15px;border:1px solid #cbd0da28;border-radius:18px;pointer-events:none;z-index:2}
+.core-art{display:block;width:100%;height:auto;aspect-ratio:1140/788;object-fit:cover;border-radius:17px;filter:saturate(1.08) contrast(1.03);animation:corePulse 5.5s ease-in-out infinite}
+.core:after{content:"";position:absolute;z-index:3;left:8%;right:8%;height:1px;top:12%;background:linear-gradient(90deg,transparent,#f4f5ff9c,#ff334e,transparent);box-shadow:0 0 12px #ff304d;animation:scan 6s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%{top:12%;opacity:0}12%{opacity:.8}88%{opacity:.7}100%{top:88%;opacity:0}}
+@keyframes corePulse{0%,100%{filter:saturate(1.02) contrast(1.02) brightness(.96)}50%{filter:saturate(1.18) contrast(1.06) brightness(1.08)}}
+.greeting{text-align:center;margin:24px 0 28px}
+.greeting h1{font-size:clamp(20px,5vw,27px);letter-spacing:.16em;margin:0 0 5px}
+.greeting p{font-size:11px;letter-spacing:.16em;color:#aeb0b8;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px;color:#d5d7dd;font-size:11px;letter-spacing:.17em}
+.section-head small{font-size:9px;color:#858a94;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-height:130px;padding:15px 14px;border:1px solid #373c46;border-radius:18px;background:linear-gradient(145deg,#171a20,#0e1014);display:flex;flex-direction:column;gap:7px;text-decoration:none;color:inherit}
+.tile:active,.action:active{border-color:#b52b3a;transform:scale(.99)}
+.ico{font-size:21px;color:#e9ebf0}
+.tile b{font-size:14px}
+.tile small{font-size:11px;color:#a5a9b2;line-height:1.45}
+.pill{margin-top:auto;color:#7fe2a8;font-size:9px;letter-spacing:.13em}
+.pending{color:#e6c17d}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.action{border:1px solid #414651;border-radius:15px;background:#15181e;padding:14px 12px;text-align:left;color:#f3f4f6;font-size:13px;font-weight:650}
+.action span{display:block;color:#a5a9b2;font-weight:400;font-size:11px;margin-top:4px}
+.command{display:flex;gap:8px;padding:8px;border:1px solid #454b56;border-radius:16px;background:#111318}
+.command input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:white;padding:7px;font-size:13px}
+.command button,.primary{border:1px solid #a72537;border-radius:11px;padding:10px 14px;color:white;font-size:12px;font-weight:750;background:linear-gradient(135deg,#d3263d,#7f101f)}
+.panel{margin-top:11px;padding:16px;border:1px solid #373c46;border-radius:17px;background:#111318}
+.panel b{font-size:14px}.panel p{margin:7px 0 0;color:#a5a9b2;font-size:12px;line-height:1.55}
+.nav{position:sticky;bottom:8px;z-index:10;display:flex;gap:4px;justify-content:space-around;margin:22px auto 0;padding:8px;border:1px solid #3c414b;border-radius:20px;background:#111318ed;backdrop-filter:blur(15px);box-shadow:0 8px 30px #0008}
+.nav button{flex:1;border:0;border-radius:12px;padding:9px 3px;background:transparent;color:#aeb3bd;font-size:10px}
+.nav button.active{background:#40131c;color:#fff}
+.nav span{display:block;font-size:18px;margin-bottom:3px}
+.hidden{display:none}
+.foot{text-align:center;color:#777d87;font-size:9px;letter-spacing:.16em;margin:20px 0 0}
+.toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);max-width:90%;padding:11px 15px;border:1px solid #555d69;border-radius:12px;background:#20242c;color:white;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.core{padding:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="top">
- <div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL INTELLIGENCE SYSTEM</div></div>
- <div class="status">● LOCAL INTERFACE READY</div>
+<header>
+ <div><div class="brand">J.A.R.V.I.S.</div><div class="tagline">PERSONAL INTELLIGENCE SYSTEM</div></div>
+ <div class="ready">● LOCAL INTERFACE<br>READY</div>
 </header>
+
 <section class="core" aria-label="JARVIS neural core">
- <div class="scan"></div>
- <canvas class="brain-live" id="brainLive" aria-label="Animated red neural brain with firing neurons"></canvas>
- <div class="core-label"><strong>NEURAL CORE</strong><span>NEURAL ACTIVITY ONLINE</span></div>
+ <img class="core-art" src="brain-core.jpg" alt="Glowing crimson holographic human brain with neural connections and electrical activity">
 </section>
+
 <div class="greeting"><h1 id="greeting">GOOD DAY</h1><p>AWAITING YOUR INSTRUCTIONS</p></div>
 
 <section id="overview">
- <div class="section-title">CONNECTED SYSTEMS <small>KNOWN CONNECTIONS</small></div>
+ <div class="section-head">CONNECTED SYSTEMS <small>KNOWN CONNECTIONS</small></div>
  <div class="grid">
   <a class="tile" href="https://alexa.amazon.co.uk/" target="_blank" rel="noopener"><div class="ico">⌂</div><b>Amazon Alexa</b><small>Echo · routines · device control</small><span class="pill">LINKED</span></a>
   <a class="tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><div class="ico">◉</div><b>ChatGPT</b><small>Conversation · reasoning · vision</small><span class="pill">AVAILABLE</span></a>
@@ -51,168 +80,59 @@ button,a,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width
   <div class="tile"><div class="ico">☼</div><b>Smart Life light</b><small>Controlled through Alexa</small><span class="pill">ALEXA LINKED</span></div>
   <div class="tile"><div class="ico">⌘</div><b>SmartThings</b><small>Integration layer</small><span class="pill pending">NOT CONFIGURED</span></div>
  </div>
- <div class="section-title">QUICK COMMANDS <small>OPEN THE RIGHT TOOL</small></div>
+ <div class="section-head">QUICK COMMANDS <small>OPEN THE RIGHT TOOL</small></div>
  <div class="actions">
   <button class="action" onclick="openLink('https://chatgpt.com/')">◉ Ask JARVIS<span>Open ChatGPT</span></button>
   <button class="action" onclick="openLink('https://alexa.amazon.co.uk/')">⌂ Home controls<span>Open Alexa</span></button>
   <button class="action" onclick="copyPrompt('JARVIS, help me troubleshoot a technical problem step by step.')">⌁ Technical help<span>Copy starter prompt</span></button>
   <button class="action" onclick="copyPrompt('JARVIS, help me plan and organise my day.')">◷ Plan my day<span>Copy starter prompt</span></button>
  </div>
- <div class="section-title">COMMAND INPUT <small>PREPARE A CHATGPT PROMPT</small></div>
+ <div class="section-head">COMMAND INPUT <small>PREPARE A CHATGPT PROMPT</small></div>
  <div class="command"><input id="cmd" placeholder="Type an instruction for JARVIS…" autocomplete="off"><button onclick="sendCommand()">SEND</button></div>
  <div class="panel"><b>Integration status</b><p>This dashboard can launch your services and prepare commands. Live TV/light switching is still handled by Alexa; this page does not yet have permission to control those devices directly.</p></div>
 </section>
+
 <section id="home" class="hidden">
- <div class="section-title">HOME SYSTEMS <small>ALEXA CONTROL</small></div>
+ <div class="section-head">HOME SYSTEMS <small>ALEXA CONTROL</small></div>
  <div class="panel"><b>Panasonic TX40GX800B</b><p>Connected to Alexa. Use the Alexa app or Echo for power and volume commands.</p><button class="primary" onclick="openLink('https://alexa.amazon.co.uk/')">OPEN ALEXA</button></div>
  <div class="panel"><b>Smart Life lighting</b><p>Smart Life skill is enabled and your light responds to Alexa voice commands.</p><button class="primary" onclick="openLink('https://alexa.amazon.co.uk/')">OPEN ALEXA</button></div>
- <div class="panel"><b>Next automation</b><p>Create an Alexa routine for “Jarvis activate” and “Jarvis goodnight”. The routine itself must be configured in Alexa.</p></div>
+ <div class="panel"><b>Next automation</b><p>Create Alexa routines for your preferred JARVIS commands inside the Alexa app.</p></div>
 </section>
+
 <section id="assistant" class="hidden">
- <div class="section-title">ASSISTANT <small>CHATGPT VOICE</small></div>
+ <div class="section-head">ASSISTANT <small>CHATGPT VOICE</small></div>
  <div class="panel"><b>Start a conversation</b><p>Open ChatGPT, then tap its voice icon. Your chosen voice remains configured in the ChatGPT app.</p><button class="primary" onclick="openLink('https://chatgpt.com/')">OPEN CHATGPT</button></div>
- <div class="panel"><b>Visual assistance</b><p>In a supported voice session, use the camera/video control if available on your app and account. You can also attach a photo to a chat.</p></div>
+ <div class="panel"><b>Visual assistance</b><p>Use camera or image sharing in a supported ChatGPT voice or chat session.</p></div>
 </section>
+
 <section id="system" class="hidden">
- <div class="section-title">SYSTEM INFORMATION <small>LOCAL DASHBOARD</small></div>
- <div class="panel"><b>Dashboard version</b><p>1.0 · Offline-capable interface</p></div>
- <div class="panel"><b>Current limitations</b><p>No always-listening wake word, no direct Alexa device API connection, and no live device telemetry. These require separate supported integrations.</p></div>
- <div class="panel"><b>Privacy</b><p>This dashboard does not collect or transmit your commands. External links open the relevant service when you choose them.</p></div>
+ <div class="section-head">SYSTEM INFORMATION <small>LOCAL DASHBOARD</small></div>
+ <div class="panel"><b>Dashboard version</b><p>3.0 · Holographic neural core</p></div>
+ <div class="panel"><b>Current limitations</b><p>No always-listening wake word, direct Alexa device API connection, or live device telemetry yet. These require separate supported integrations.</p></div>
+ <div class="panel"><b>Privacy</b><p>This dashboard does not collect or transmit your commands. External links open the relevant service when selected.</p></div>
 </section>
+
 <nav class="nav">
- <button class="active" data-page="overview" onclick="showPage('overview',this)"><span>⌂</span>Overview</button>
- <button data-page="home" onclick="showPage('home',this)"><span>▦</span>Home</button>
- <button data-page="assistant" onclick="showPage('assistant',this)"><span>◉</span>Assistant</button>
- <button data-page="system" onclick="showPage('system',this)"><span>⚙</span>System</button>
+ <button class="active" onclick="showPage('overview',this)"><span>⌂</span>Overview</button>
+ <button onclick="showPage('home',this)"><span>▦</span>Home</button>
+ <button onclick="showPage('assistant',this)"><span>◉</span>Assistant</button>
+ <button onclick="showPage('system',this)"><span>⚙</span>System</button>
 </nav>
 <div class="foot">J.A.R.V.I.S. · PERSONAL SYSTEMS INTERFACE</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-
-// Animated neural core: stylised 3D brain silhouette with firing electrical signals.
-(function(){
- const canvas=document.getElementById('brainLive');
- if(!canvas) return;
- const ctx=canvas.getContext('2d');
- let w=0,h=0,dpr=1,nodes=[],edges=[],signals=[],raf=0;
- const rand=(a,b)=>a+Math.random()*(b-a);
- function resize(){
-   const r=canvas.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
-   w=Math.max(1,r.width); h=Math.max(1,r.height);
-   canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
-   ctx.setTransform(dpr,0,0,dpr,0,0);
-   build();
- }
- function insideBrain(x,y){
-   const nx=(x-.5)/.39, ny=(y-.51)/.43;
-   const left=Math.sqrt(((nx+.18)/.86)**2+(ny/.94)**2);
-   const right=Math.sqrt(((nx-.18)/.86)**2+(ny/.94)**2);
-   return Math.min(left,right)<1 && y>.08 && y<.93 && Math.abs(x-.5)>.018;
- }
- function build(){
-   nodes=[]; edges=[]; signals=[];
-   const count=Math.max(85,Math.floor(w/2.25));
-   for(let i=0;i<count;i++){
-     let x,y,tries=0;
-     do{x=rand(.11,.89);y=rand(.09,.91);tries++;}while(!insideBrain(x,y)&&tries<100);
-     if(insideBrain(x,y)) nodes.push({x,y,phase:rand(0,6.28),pulse:rand(.5,1.8)});
-   }
-   for(let i=0;i<nodes.length;i++){
-     const near=nodes.map((p,j)=>({j,d:Math.hypot(p.x-nodes[i].x,p.y-nodes[i].y)}))
-       .filter(o=>o.j!==i&&o.d<.14).sort((a,b)=>a.d-b.d).slice(0,3);
-     near.forEach(o=>{if(o.j>i)edges.push([i,o.j,rand(.35,.9)]);});
-   }
-   for(let i=0;i<12;i++) fireSignal();
- }
- function fireSignal(){
-   if(!edges.length)return;
-   const e=edges[Math.floor(Math.random()*edges.length)];
-   signals.push({a:e[0],b:e[1],t:0,speed:rand(.012,.026),life:rand(.9,1.5)});
- }
- function brainMask(x,y){
-   const nx=(x-.5)/.39,ny=(y-.51)/.43;
-   return Math.min(Math.sqrt(((nx+.18)/.86)**2+(ny/.94)**2),
-                   Math.sqrt(((nx-.18)/.86)**2+(ny/.94)**2))<1;
- }
- function draw(t){
-   ctx.clearRect(0,0,w,h);
-   const cx=w/2,cy=h*.49;
-   // Soft volumetric red aura.
-   const aura=ctx.createRadialGradient(cx,cy,8,cx,cy,w*.43);
-   aura.addColorStop(0,'rgba(180,12,32,.20)');aura.addColorStop(.65,'rgba(100,5,20,.08)');aura.addColorStop(1,'rgba(0,0,0,0)');
-   ctx.fillStyle=aura;ctx.fillRect(0,0,w,h);
-   // Subtle hemispheric folds and organic outline.
-   ctx.save();ctx.translate(cx,cy);ctx.scale(w*.39,h*.43);
-   const pulse=1+Math.sin(t*.0013)*.012;
-   ctx.scale(pulse,pulse);
-   const lobes=[
-    [-.20,-.72,.28,.25],[-.52,-.48,.31,.28],[-.67,-.08,.27,.30],[-.52,.34,.30,.30],[-.20,.62,.27,.22],
-    [.20,-.72,.28,.25],[.52,-.48,.31,.28],[.67,-.08,.27,.30],[.52,.34,.30,.30],[.20,.62,.27,.22]
-   ];
-   const grad=ctx.createRadialGradient(-.18,-.28,.05,.05,.05,1.25);
-   grad.addColorStop(0,'rgba(255,86,100,.25)');grad.addColorStop(.5,'rgba(197,19,43,.16)');grad.addColorStop(1,'rgba(72,4,15,.08)');
-   ctx.fillStyle=grad;ctx.strokeStyle='rgba(255,74,91,.82)';ctx.lineWidth=.009;
-   lobes.forEach(([x,y,rx,ry])=>{
-     ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-   });
-   // Fine curved cortical folds.
-   ctx.strokeStyle='rgba(255,106,119,.42)';ctx.lineWidth=.006;
-   for(let side of [-1,1]){
-     for(let k=0;k<8;k++){
-       const yy=-.59+k*.16;
-       ctx.beginPath();ctx.moveTo(side*.12,yy);
-       ctx.bezierCurveTo(side*(.35+Math.sin(k)*.08),yy-.12,side*(.66+Math.cos(k)*.06),yy+.12,side*(.78-Math.sin(k)*.05),yy+.02);
-       ctx.stroke();
-     }
-   }
-   ctx.restore();
-   // Neural web clipped to brain silhouette.
-   ctx.save();
-   ctx.beginPath();
-   ctx.moveTo(cx,cy-h*.42);
-   ctx.bezierCurveTo(cx-w*.28,cy-h*.55,cx-w*.43,cy-h*.30,cx-w*.38,cy+h*.05);
-   ctx.bezierCurveTo(cx-w*.40,cy+h*.34,cx-w*.20,cy+h*.45,cx,cy+h*.36);
-   ctx.bezierCurveTo(cx+w*.20,cy+h*.45,cx+w*.40,cy+h*.34,cx+w*.38,cy+h*.05);
-   ctx.bezierCurveTo(cx+w*.43,cy-h*.30,cx+w*.28,cy-h*.55,cx,cy-h*.42);
-   ctx.closePath();ctx.clip();
-   edges.forEach(([a,b,alpha])=>{
-     const p=nodes[a],q=nodes[b],x1=p.x*w,y1=p.y*h,x2=q.x*w,y2=q.y*h;
-     ctx.strokeStyle=`rgba(255,54,73,${alpha*.48})`;ctx.lineWidth=.65;
-     ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-   });
-   nodes.forEach((p,i)=>{
-     const x=p.x*w,y=p.y*h,glow=(.28+.72*(.5+.5*Math.sin(t*.002*p.pulse+p.phase)));
-     ctx.beginPath();ctx.arc(x,y,1+glow*1.15,0,Math.PI*2);
-     ctx.fillStyle=`rgba(255,${Math.floor(55+glow*95)},${Math.floor(65+glow*80)},${.35+glow*.65})`;ctx.fill();
-     if(glow>.91){ctx.beginPath();ctx.arc(x,y,4+glow*2,0,Math.PI*2);ctx.fillStyle='rgba(255,55,75,.10)';ctx.fill();}
-   });
-   signals.forEach(s=>{
-     const p=nodes[s.a],q=nodes[s.b],x=(p.x+(q.x-p.x)*s.t)*w,y=(p.y+(q.y-p.y)*s.t)*h;
-     const g=ctx.createRadialGradient(x,y,0,x,y,8);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,90,105,.95)');g.addColorStop(1,'rgba(255,25,50,0)');
-     ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
-     s.t+=s.speed;
-   });
-   ctx.restore();
-   signals=signals.filter(s=>s.t<1);
-   if(Math.random()<.20)fireSignal();
-   // White-grey holographic scan marks and centre fissure.
-   ctx.strokeStyle='rgba(226,231,239,.24)';ctx.lineWidth=.7;ctx.setLineDash([3,7]);
-   ctx.beginPath();ctx.moveTo(cx,cy-h*.47);ctx.lineTo(cx,cy+h*.42);ctx.stroke();ctx.setLineDash([]);
-   const scanY=((t*.035)%(h+20))-10;
-   ctx.strokeStyle='rgba(235,239,245,.17)';ctx.beginPath();ctx.moveTo(w*.12,scanY);ctx.lineTo(w*.88,scanY);ctx.stroke();
-   raf=requestAnimationFrame(draw);
- }
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){resize();draw(0);cancelAnimationFrame(raf);}
- else {resize();raf=requestAnimationFrame(draw);window.addEventListener('resize',resize);}
-})();
-
-function showPage(id,btn){document.querySelectorAll('main').forEach(x=>x.classList.add('hidden'));['overview','home','assistant','system'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(id,btn){
+ ['overview','home','assistant','system'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+}
 function openLink(url){window.open(url,'_blank','noopener');}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
 async function copyPrompt(p){try{await navigator.clipboard.writeText(p);toast('Prompt copied. Open ChatGPT and paste it.');}catch(e){toast(p);}}
-async function sendCommand(){const el=document.getElementById('cmd');const v=el.value.trim();if(!v){toast('Type a command first.');return;}await copyPrompt(v);openLink('https://chatgpt.com/');}
-const h=new Date().getHours();document.getElementById('greeting').textContent=h<12?'GOOD MORNING':h<18?'GOOD AFTERNOON':'GOOD EVENING';
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+async function sendCommand(){const el=document.getElementById('cmd'),v=el.value.trim();if(!v){toast('Type a command first.');return;}await copyPrompt(v);openLink('https://chatgpt.com/');}
+const hour=new Date().getHours();document.getElementById('greeting').textContent=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body></html>
+</body>
+</html>
