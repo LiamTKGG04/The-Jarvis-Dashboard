@@ -64,6 +64,11 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.core{padding:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+#listenStatus{min-height:18px;color:#9da3ad;font-size:11px}
+#listenBtn{white-space:nowrap}
+#listenBtn.listening{background:linear-gradient(135deg,#e02b43,#7f101f);box-shadow:0 0 18px #f32a4555}
+
 </style>
 </head>
 <body>
@@ -110,14 +115,39 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 </section>
 
 <section id="assistant" class="hidden">
- <div class="section-head">ASSISTANT <small>CHATGPT VOICE</small></div>
- <div class="panel"><b>Start a conversation</b><p>Open ChatGPT, then tap its voice icon. Your chosen voice remains configured in the ChatGPT app.</p><button class="primary" onclick="openLink('https://chatgpt.com/')">OPEN CHATGPT</button></div>
- <div class="panel"><b>Visual assistance</b><p>Use camera or image sharing in a supported ChatGPT voice or chat session.</p></div>
+ <div class="section-head">ASSISTANT <small>FREE VOICE COMMAND CENTRE</small></div>
+ <div class="panel">
+  <b>JARVIS voice input</b>
+  <p>Use your phone microphone to speak a command. Browser speech recognition availability depends on Chrome and your device permissions.</p>
+  <div class="command" style="margin-top:12px">
+   <input id="voiceText" placeholder="Speak or type an instruction…" autocomplete="off">
+   <button id="listenBtn" onclick="toggleListening()">🎙 LISTEN</button>
+  </div>
+  <p id="listenStatus" aria-live="polite">Microphone is idle.</p>
+  <button class="primary" style="margin-top:10px" onclick="processAssistantCommand()">RUN COMMAND</button>
+ </div>
+ <div class="section-head">QUICK PROMPTS <small>CHATGPT ASSISTANCE</small></div>
+ <div class="actions">
+  <button class="action" onclick="sendPrompt('Act as my JARVIS technical assistant. Help me diagnose this engineering or electrical problem safely, step by step. Ask for missing details before suggesting actions.')">⌁ Technical help<span>Engineering troubleshooting</span></button>
+  <button class="action" onclick="sendPrompt('Act as my JARVIS personal assistant. Help me organise today, prioritise tasks and build a realistic schedule.')">◷ Plan my day<span>Priorities and schedule</span></button>
+  <button class="action" onclick="sendPrompt('Act as my JARVIS research assistant. Explain this clearly, distinguish verified facts from assumptions, and cite sources when appropriate.')">◎ Research<span>Understand a topic</span></button>
+  <button class="action" onclick="sendPrompt('Act as my JARVIS writing assistant. Help me write a clear, professional message. Ask what context you need.')">✎ Writing<span>Messages and documents</span></button>
+ </div>
+ <div class="panel">
+  <b>ChatGPT intelligence</b>
+  <p>JARVIS uses your existing ChatGPT app for reasoning. This dashboard can prepare and copy your instruction, then open ChatGPT. You may need to paste the instruction there. Starting a ChatGPT voice session still requires tapping the voice control in ChatGPT.</p>
+  <button class="primary" style="margin-top:10px" onclick="openLink('https://chatgpt.com/')">OPEN CHATGPT</button>
+ </div>
+ <div class="panel">
+  <b>Local commands</b>
+  <p>Try saying “open Alexa”, “open ChatGPT”, “show home”, or “show overview”. Other requests are passed to ChatGPT as prepared prompts.</p>
+ </div>
 </section>
 
 <section id="system" class="hidden">
  <div class="section-head">SYSTEM INFORMATION <small>LOCAL DASHBOARD</small></div>
- <div class="panel"><b>Dashboard version</b><p>3.1 · Unified holographic neural core</p></div>
+ <div class="panel"><b>Dashboard version</b><p>3.2 · Free assistant tools</p></div>
+ <div class="panel"><b>Local device time</b><p id="liveClock">Checking device time…</p></div>
  <div class="panel"><b>Current limitations</b><p>No always-listening wake word, direct Alexa device API connection, or live device telemetry yet. These require separate supported integrations.</p></div>
  <div class="panel"><b>Privacy</b><p>This dashboard does not collect or transmit your commands. External links open the relevant service when selected.</p></div>
 </section>
@@ -132,17 +162,109 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 </div>
 <div class="toast" id="toast"></div>
 <script>
+let recognition=null;
+let isListening=false;
+
 function showPage(id,btn){
  ['overview','home','assistant','system'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function openLink(url){window.open(url,'_blank','noopener');}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
-async function copyPrompt(p){try{await navigator.clipboard.writeText(p);toast('Prompt copied. Open ChatGPT and paste it.');}catch(e){toast(p);}}
-async function sendCommand(){const el=document.getElementById('cmd'),v=el.value.trim();if(!v){toast('Type a command first.');return;}await copyPrompt(v);openLink('https://chatgpt.com/');}
-const hour=new Date().getHours();document.getElementById('greeting').textContent=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function toast(msg){
+ const t=document.getElementById('toast');
+ t.textContent=msg;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2800);
+}
+async function copyPrompt(p){
+ try{await navigator.clipboard.writeText(p);toast('Instruction copied. Paste it into ChatGPT.');}
+ catch(e){toast('Clipboard unavailable. Please copy the instruction manually.');}
+}
+async function sendCommand(){
+ const el=document.getElementById('cmd'),v=el.value.trim();
+ if(!v){toast('Type a command first.');return;}
+ await sendPrompt(v);
+}
+async function sendPrompt(p){
+ await copyPrompt(p);
+ openLink('https://chatgpt.com/');
+}
+function localCommand(raw){
+ const v=raw.toLowerCase().replace(/[.!?]/g,'').trim();
+ if(v.includes('open alexa')||v.includes('home controls')||v.includes('control my home')){
+  openLink('https://alexa.amazon.co.uk/');toast('Opening Alexa.');return true;
+ }
+ if(v.includes('open chatgpt')||v.includes('start chatgpt')){
+  openLink('https://chatgpt.com/');toast('Opening ChatGPT.');return true;
+ }
+ if(v.includes('show home')||v==='home'){
+  showPage('home',document.querySelector('.nav button:nth-child(2)'));return true;
+ }
+ if(v.includes('show overview')||v==='overview'){
+  showPage('overview',document.querySelector('.nav button:nth-child(1)'));return true;
+ }
+ if(v.includes('show assistant')){
+  showPage('assistant',document.querySelector('.nav button:nth-child(3)'));return true;
+ }
+ if(v.includes('show system')){
+  showPage('system',document.querySelector('.nav button:nth-child(4)'));return true;
+ }
+ if(v.includes('what time is it')||v==='time'){
+  const now=new Date();toast('The time is '+now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));return true;
+ }
+ return false;
+}
+async function processAssistantCommand(){
+ const input=document.getElementById('voiceText');
+ const text=input.value.trim();
+ if(!text){toast('Speak or type an instruction first.');return;}
+ if(localCommand(text))return;
+ await sendPrompt('JARVIS, please help with this instruction: '+text);
+}
+function toggleListening(){
+ const status=document.getElementById('listenStatus');
+ const button=document.getElementById('listenBtn');
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  status.textContent='Speech recognition is not supported in this browser. You can still type your instruction above.';
+  toast('Voice input unavailable here. Try Chrome or type instead.');return;
+ }
+ if(isListening&&recognition){recognition.stop();return;}
+ recognition=new SpeechRecognition();
+ recognition.lang='en-GB';
+ recognition.interimResults=true;
+ recognition.continuous=false;
+ recognition.onstart=()=>{
+  isListening=true;button.classList.add('listening');button.textContent='■ STOP';
+  status.textContent='Listening… speak now.';
+ };
+ recognition.onresult=(event)=>{
+  let transcript='';
+  for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;
+  document.getElementById('voiceText').value=transcript;
+ };
+ recognition.onerror=(event)=>{
+  status.textContent=event.error==='not-allowed'?'Microphone permission was denied. Allow microphone access in Chrome site settings.':'Voice input error: '+event.error+'. You can type instead.';
+ };
+ recognition.onend=()=>{
+  isListening=false;button.classList.remove('listening');button.textContent='🎙 LISTEN';
+  if(document.getElementById('voiceText').value.trim())status.textContent='Speech captured. Tap RUN COMMAND.';
+  else if(status.textContent==='Listening… speak now.')status.textContent='No speech captured. Try again or type instead.';
+ };
+ try{recognition.start();}catch(e){status.textContent='Could not start microphone. Try again or type instead.';}
+}
+function updateClock(){
+ const el=document.getElementById('liveClock');
+ if(el){const d=new Date();el.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+}
+const hour=new Date().getHours();
+document.getElementById('greeting').textContent=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
+updateClock();setInterval(updateClock,1000);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
+
 </body>
 </html>
