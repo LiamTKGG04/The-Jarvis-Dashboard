@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050609">
 <meta name="description" content="JARVIS personal intelligence system">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>J.A.R.V.I.S. — Personal Intelligence System</title>
 <style>
 :root{--bg:#050609;--panel:#101217;--line:#343943;--muted:#a5a9b2;--white:#f4f5f7;--red:#ff263b;--green:#70e6a5}
@@ -53,6 +55,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .foot{text-align:center;color:#777d87;font-size:9px;letter-spacing:.16em;margin:20px 0 0}
 .toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);max-width:90%;padding:11px 15px;border:1px solid #555d69;border-radius:12px;background:#20242c;color:white;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
+
+.core{isolation:isolate}
+.core-art{position:relative;z-index:1}
+.core-caption{position:absolute;z-index:4;left:8%;right:8%;bottom:18px;text-align:center;padding:14px 8px 8px;background:linear-gradient(180deg,transparent,#050609d9 30%);pointer-events:none}
+.core-caption strong{display:block;font-size:clamp(13px,3.5vw,18px);letter-spacing:.22em;text-shadow:0 0 12px #ff304d88}
+.core-caption span{display:block;margin-top:6px;color:#b7bbc4;font-size:10px;letter-spacing:.2em}
+
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.core{padding:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -65,7 +74,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 </header>
 
 <section class="core" aria-label="JARVIS neural core">
- <img class="core-art" src="brain-core.jpg" alt="Glowing crimson holographic human brain with neural connections and electrical activity">
+ <img class="core-art" src="./brain-core.jpg?v=31" alt="Glowing crimson holographic human brain with neural connections and electrical activity">
+ <div class="core-caption"><strong>NEURAL CORE</strong><span>NEURAL ACTIVITY ONLINE</span></div>
 </section>
 
 <div class="greeting"><h1 id="greeting">GOOD DAY</h1><p>AWAITING YOUR INSTRUCTIONS</p></div>
@@ -107,7 +117,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 <section id="system" class="hidden">
  <div class="section-head">SYSTEM INFORMATION <small>LOCAL DASHBOARD</small></div>
- <div class="panel"><b>Dashboard version</b><p>3.0 · Holographic neural core</p></div>
+ <div class="panel"><b>Dashboard version</b><p>3.1 · Unified holographic neural core</p></div>
  <div class="panel"><b>Current limitations</b><p>No always-listening wake word, direct Alexa device API connection, or live device telemetry yet. These require separate supported integrations.</p></div>
  <div class="panel"><b>Privacy</b><p>This dashboard does not collect or transmit your commands. External links open the relevant service when selected.</p></div>
 </section>
