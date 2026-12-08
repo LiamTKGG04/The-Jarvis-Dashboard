@@ -1,28 +1,18 @@
-J.A.R.V.I.S. Dashboard V3.2 — Free assistant tools
+J.A.R.V.I.S. Dashboard V3.3 — Automatic voice listening
 
 Upload all six website files to the ROOT of the existing GitHub repository:
-- index.html
-- brain-core.jpg
-- manifest.webmanifest
-- sw.js
-- icon-192.png
-- icon-512.png
+index.html, brain-core.jpg, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+Do not upload this ZIP. Do not put files in a subfolder. Commit directly to main.
 
-Do not upload the ZIP itself. Do not put files in a subfolder.
-Commit directly to main. Existing GitHub Pages settings remain main / (root).
+Changes:
+- Selecting the Assistant tab automatically starts browser speech recognition.
+- After the user finishes speaking, the recognised command is automatically executed; no RUN COMMAND tap is needed.
+- The microphone button remains available for retry/stop.
+- Typed commands can be submitted with Enter.
+- New service-worker cache name v3.3 forces an update.
 
-New free features:
-- Assistant page with microphone speech-to-text where supported by the browser.
-- Text command fallback.
-- Local voice commands: open Alexa, open ChatGPT, show home, show overview, show assistant, show system, what time is it.
-- Other captured speech is copied as an instruction and ChatGPT is opened.
-- Quick prompts for technical help, daily planning, research and writing.
-- Live device-local clock.
-- New service-worker cache name v3.2.
-
-Limitations:
-- Browser speech recognition support and microphone permission vary by browser/device.
-- This does not run an always-listening wake word.
-- The dashboard cannot inject a prompt into ChatGPT or automatically start ChatGPT voice mode.
-- It does not directly control Alexa devices. TV and Smart Life control remains through Alexa.
-- No paid API or new hardware is required.
+Notes:
+- Chrome/browser may ask for microphone permission the first time.
+- Browser speech recognition support varies. If unavailable, use typed commands.
+- This is tap-to-start listening, not an always-listening wake word.
+- ChatGPT is still used for complex AI reasoning; Alexa handles smart-home controls.

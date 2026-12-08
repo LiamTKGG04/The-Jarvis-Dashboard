@@ -118,13 +118,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
  <div class="section-head">ASSISTANT <small>FREE VOICE COMMAND CENTRE</small></div>
  <div class="panel">
   <b>JARVIS voice input</b>
-  <p>Use your phone microphone to speak a command. Browser speech recognition availability depends on Chrome and your device permissions.</p>
+  <p>Tap Assistant and JARVIS will start listening automatically. Speak a command and it will run when you finish. Browser speech recognition availability depends on Chrome and your microphone permission.</p>
   <div class="command" style="margin-top:12px">
-   <input id="voiceText" placeholder="Speak or type an instruction…" autocomplete="off">
+   <input id="voiceText" placeholder="Speak or type an instruction…" autocomplete="off" onkeydown="if(event.key==='Enter')processAssistantCommand()">
    <button id="listenBtn" onclick="toggleListening()">🎙 LISTEN</button>
   </div>
   <p id="listenStatus" aria-live="polite">Microphone is idle.</p>
-  <button class="primary" style="margin-top:10px" onclick="processAssistantCommand()">RUN COMMAND</button>
+  <p class="hint">Spoken commands run automatically. You can also type a command and press Enter.</p>
  </div>
  <div class="section-head">QUICK PROMPTS <small>CHATGPT ASSISTANCE</small></div>
  <div class="actions">
@@ -146,7 +146,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 <section id="system" class="hidden">
  <div class="section-head">SYSTEM INFORMATION <small>LOCAL DASHBOARD</small></div>
- <div class="panel"><b>Dashboard version</b><p>3.2 · Free assistant tools</p></div>
+ <div class="panel"><b>Dashboard version</b><p>3.3 · Hands-free command flow</p></div>
  <div class="panel"><b>Local device time</b><p id="liveClock">Checking device time…</p></div>
  <div class="panel"><b>Current limitations</b><p>No always-listening wake word, direct Alexa device API connection, or live device telemetry yet. These require separate supported integrations.</p></div>
  <div class="panel"><b>Privacy</b><p>This dashboard does not collect or transmit your commands. External links open the relevant service when selected.</p></div>
@@ -170,8 +170,13 @@ function showPage(id,btn){
  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
  if(btn)btn.classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='assistant'&&!isListening){
+  const input=document.getElementById('voiceText');
+  if(input)input.value='';
+  toggleListening();
+ }
 }
-function openLink(url){window.open(url,'_blank','noopener');}
+function openLink(url){window.location.href=url;}
 function toast(msg){
  const t=document.getElementById('toast');
  t.textContent=msg;t.classList.add('show');
@@ -215,7 +220,7 @@ function localCommand(raw){
  }
  return false;
 }
-async function processAssistantCommand(){
+async async function processAssistantCommand(){
  const input=document.getElementById('voiceText');
  const text=input.value.trim();
  if(!text){toast('Speak or type an instruction first.');return;}
@@ -241,16 +246,23 @@ function toggleListening(){
  };
  recognition.onresult=(event)=>{
   let transcript='';
-  for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;
-  document.getElementById('voiceText').value=transcript;
+  for(let i=0;i<event.results.length;i++){
+   if(event.results[i].isFinal)transcript+=event.results[i][0].transcript;
+  }
+  if(transcript)document.getElementById('voiceText').value=transcript.trim();
  };
  recognition.onerror=(event)=>{
   status.textContent=event.error==='not-allowed'?'Microphone permission was denied. Allow microphone access in Chrome site settings.':'Voice input error: '+event.error+'. You can type instead.';
  };
  recognition.onend=()=>{
   isListening=false;button.classList.remove('listening');button.textContent='🎙 LISTEN';
-  if(document.getElementById('voiceText').value.trim())status.textContent='Speech captured. Tap RUN COMMAND.';
-  else if(status.textContent==='Listening… speak now.')status.textContent='No speech captured. Try again or type instead.';
+  const spoken=document.getElementById('voiceText').value.trim();
+  if(spoken){
+   status.textContent='Command recognised. Executing…';
+   processAssistantCommand();
+  }else if(status.textContent==='Listening… speak now.'){
+   status.textContent='No speech captured. Tap Assistant to try again, or type a command.';
+  }
  };
  try{recognition.start();}catch(e){status.textContent='Could not start microphone. Try again or type instead.';}
 }
