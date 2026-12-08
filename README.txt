@@ -1,17 +1,19 @@
-J.A.R.V.I.S. Dashboard v1.0
+J.A.R.V.I.S. Dashboard v2.0
 
 Files:
-- index.html: dashboard
+- index.html: dashboard with animated neural core
 - manifest.webmanifest: installable web-app settings
 - sw.js: offline cache for hosted installations
 
-IMPORTANT:
-This is a standalone interface prototype. It launches ChatGPT and Alexa web pages and prepares prompts. It does NOT directly control Alexa devices, read device status, or provide an always-listening wake word.
+The neural core is drawn and animated in the browser using Canvas: a brain-shaped network with glowing nodes and travelling electrical impulses. It is not a video.
 
-To install as a true home-screen web app, it must be hosted over HTTPS. A free static host such as GitHub Pages can do this. After hosting:
-1. Open the HTTPS address in Chrome or Samsung Internet on the S24.
-2. Open the browser menu.
-3. Choose "Add to Home screen" or "Install app".
-4. Confirm. It should appear as JARVIS and launch in a standalone window.
+Current integrations:
+- ChatGPT and Alexa launch links
+- Smart Life light and Panasonic TV are controlled through Alexa
+- No direct Alexa device API connection or live device telemetry yet
 
-Moving this chat into a ChatGPT Project is separate: create a project named "J.A.R.V.I.S. — Personal AI Assistant", then open this chat's menu and choose "Move to project" if available.
+To update GitHub Pages:
+1. Open the repository in GitHub.
+2. Replace the existing index.html with this version.
+3. Commit the change to main.
+4. Refresh the installed JARVIS app after GitHub Pages deploys.

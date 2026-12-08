@@ -16,7 +16,7 @@ button,a,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width
 .scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#e7e9ef88,#ff384488,transparent);top:10%;animation:scan 6s ease-in-out infinite;opacity:.55}
 .brain{width:min(72vw,270px);height:auto;filter:drop-shadow(0 0 16px #ff273c65);animation:pulse 4s ease-in-out infinite;z-index:1}
 .core-label{position:absolute;bottom:17px;text-align:center;z-index:2}.core-label strong{display:block;letter-spacing:.2em;font-size:12px}.core-label span{font-size:9px;letter-spacing:.18em;color:var(--muted)}
-@keyframes scan{0%,100%{top:8%;opacity:0}20%,75%{opacity:.6}50%{top:88%}}@keyframes pulse{0%,100%{filter:drop-shadow(0 0 10px #ff273c45)}50%{filter:drop-shadow(0 0 25px #ff273c99)}}@keyframes rotate{to{transform:rotate(360deg)}}
+.core{background:radial-gradient(ellipse at 50% 48%,#240b11 0,#101116 47%,#08090c 100%)}\n@keyframes scan{0%,100%{top:8%;opacity:0}20%,75%{opacity:.6}50%{top:88%}}@keyframes pulse{0%,100%{filter:drop-shadow(0 0 10px #ff273c45)}50%{filter:drop-shadow(0 0 25px #ff273c99)}}@keyframes rotate{to{transform:rotate(360deg)}}
 .greeting{text-align:center;margin:16px 0 20px}.greeting h1{font-size:20px;letter-spacing:.12em;margin:0 0 4px}.greeting p{color:var(--muted);font-size:11px;letter-spacing:.1em;margin:0}
 .section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;font-size:11px;letter-spacing:.17em;color:#c6c9d0}.section-title small{color:var(--muted);letter-spacing:.05em}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#171a20,#101216);border:1px solid #30343c;border-radius:16px;padding:14px;min-height:104px;text-decoration:none;display:flex;flex-direction:column;gap:7px;transition:border-color .2s,transform .2s}.tile:active{transform:scale(.985);border-color:#a52b36}.tile .ico{font-size:21px;color:#f0f1f4}.tile b{font-size:14px}.tile small{color:var(--muted);font-size:11px}.pill{font-size:9px;letter-spacing:.1em;color:#8ce2ad}.pill.pending{color:#f1c477}
@@ -36,19 +36,8 @@ button,a,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width
 </header>
 <section class="core" aria-label="JARVIS neural core">
  <div class="scan"></div>
- <svg class="brain" viewBox="0 0 320 250" role="img" aria-label="Red holographic neural brain">
-  <defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8990"/><stop offset=".48" stop-color="#ff303b"/><stop offset="1" stop-color="#8c0716"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <g fill="none" stroke="url(#r)" stroke-width="1.7" filter="url(#glow)" stroke-linecap="round">
-   <path d="M157 35 C128 12 96 31 94 57 C63 54 47 83 61 107 C36 130 52 161 75 169 C72 198 103 215 126 199 C142 222 163 206 160 181 L160 54"/>
-   <path d="M163 35 C192 12 224 31 226 57 C257 54 273 83 259 107 C284 130 268 161 245 169 C248 198 217 215 194 199 C178 222 157 206 160 181 L160 54"/>
-   <path d="M94 57 C119 61 119 82 105 96 C85 110 91 130 113 135 C128 140 126 160 109 170 M61 107 C84 107 91 123 83 140 M75 169 C98 161 110 179 104 196 M126 199 C135 178 148 176 160 181"/>
-   <path d="M226 57 C201 61 201 82 215 96 C235 110 229 130 207 135 C192 140 194 160 211 170 M259 107 C236 107 229 123 237 140 M245 169 C222 161 210 179 216 196 M194 199 C185 178 172 176 160 181"/>
-   <path d="M113 42 C134 50 132 70 119 78 M207 42 C186 50 188 70 201 78 M85 85 C108 84 117 101 106 116 M235 85 C212 84 203 101 214 116 M130 112 C146 99 155 111 151 127 M190 112 C174 99 165 111 169 127 M120 155 C143 145 149 162 140 176 M200 155 C177 145 171 162 180 176"/>
-   <path d="M160 20 L160 226 M48 126 L272 126" stroke="#e5e7eb" opacity=".42" stroke-dasharray="3 7"/>
-  </g>
-  <g fill="#fff" opacity=".85"><circle cx="94" cy="57" r="2.3"/><circle cx="226" cy="57" r="2.3"/><circle cx="61" cy="107" r="2.3"/><circle cx="259" cy="107" r="2.3"/><circle cx="126" cy="199" r="2.3"/><circle cx="194" cy="199" r="2.3"/><circle cx="160" cy="35" r="2.3"/><circle cx="160" cy="181" r="2.3"/></g>
- </svg>
- <div class="core-label"><strong>NEURAL CORE</strong><span>ASSISTANT STANDBY</span></div>
+ <canvas class="brain-live" id="brainLive" aria-label="Animated red neural brain with firing neurons"></canvas>
+ <div class="core-label"><strong>NEURAL CORE</strong><span>NEURAL ACTIVITY ONLINE</span></div>
 </section>
 <div class="greeting"><h1 id="greeting">GOOD DAY</h1><p>AWAITING YOUR INSTRUCTIONS</p></div>
 
@@ -100,6 +89,124 @@ button,a,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width
 </div>
 <div class="toast" id="toast"></div>
 <script>
+
+// Animated neural core: stylised 3D brain silhouette with firing electrical signals.
+(function(){
+ const canvas=document.getElementById('brainLive');
+ if(!canvas) return;
+ const ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,nodes=[],edges=[],signals=[],raf=0;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){
+   const r=canvas.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+   w=Math.max(1,r.width); h=Math.max(1,r.height);
+   canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   build();
+ }
+ function insideBrain(x,y){
+   const nx=(x-.5)/.39, ny=(y-.51)/.43;
+   const left=Math.sqrt(((nx+.18)/.86)**2+(ny/.94)**2);
+   const right=Math.sqrt(((nx-.18)/.86)**2+(ny/.94)**2);
+   return Math.min(left,right)<1 && y>.08 && y<.93 && Math.abs(x-.5)>.018;
+ }
+ function build(){
+   nodes=[]; edges=[]; signals=[];
+   const count=Math.max(85,Math.floor(w/2.25));
+   for(let i=0;i<count;i++){
+     let x,y,tries=0;
+     do{x=rand(.11,.89);y=rand(.09,.91);tries++;}while(!insideBrain(x,y)&&tries<100);
+     if(insideBrain(x,y)) nodes.push({x,y,phase:rand(0,6.28),pulse:rand(.5,1.8)});
+   }
+   for(let i=0;i<nodes.length;i++){
+     const near=nodes.map((p,j)=>({j,d:Math.hypot(p.x-nodes[i].x,p.y-nodes[i].y)}))
+       .filter(o=>o.j!==i&&o.d<.14).sort((a,b)=>a.d-b.d).slice(0,3);
+     near.forEach(o=>{if(o.j>i)edges.push([i,o.j,rand(.35,.9)]);});
+   }
+   for(let i=0;i<12;i++) fireSignal();
+ }
+ function fireSignal(){
+   if(!edges.length)return;
+   const e=edges[Math.floor(Math.random()*edges.length)];
+   signals.push({a:e[0],b:e[1],t:0,speed:rand(.012,.026),life:rand(.9,1.5)});
+ }
+ function brainMask(x,y){
+   const nx=(x-.5)/.39,ny=(y-.51)/.43;
+   return Math.min(Math.sqrt(((nx+.18)/.86)**2+(ny/.94)**2),
+                   Math.sqrt(((nx-.18)/.86)**2+(ny/.94)**2))<1;
+ }
+ function draw(t){
+   ctx.clearRect(0,0,w,h);
+   const cx=w/2,cy=h*.49;
+   // Soft volumetric red aura.
+   const aura=ctx.createRadialGradient(cx,cy,8,cx,cy,w*.43);
+   aura.addColorStop(0,'rgba(180,12,32,.20)');aura.addColorStop(.65,'rgba(100,5,20,.08)');aura.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=aura;ctx.fillRect(0,0,w,h);
+   // Subtle hemispheric folds and organic outline.
+   ctx.save();ctx.translate(cx,cy);ctx.scale(w*.39,h*.43);
+   const pulse=1+Math.sin(t*.0013)*.012;
+   ctx.scale(pulse,pulse);
+   const lobes=[
+    [-.20,-.72,.28,.25],[-.52,-.48,.31,.28],[-.67,-.08,.27,.30],[-.52,.34,.30,.30],[-.20,.62,.27,.22],
+    [.20,-.72,.28,.25],[.52,-.48,.31,.28],[.67,-.08,.27,.30],[.52,.34,.30,.30],[.20,.62,.27,.22]
+   ];
+   const grad=ctx.createRadialGradient(-.18,-.28,.05,.05,.05,1.25);
+   grad.addColorStop(0,'rgba(255,86,100,.25)');grad.addColorStop(.5,'rgba(197,19,43,.16)');grad.addColorStop(1,'rgba(72,4,15,.08)');
+   ctx.fillStyle=grad;ctx.strokeStyle='rgba(255,74,91,.82)';ctx.lineWidth=.009;
+   lobes.forEach(([x,y,rx,ry])=>{
+     ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+   });
+   // Fine curved cortical folds.
+   ctx.strokeStyle='rgba(255,106,119,.42)';ctx.lineWidth=.006;
+   for(let side of [-1,1]){
+     for(let k=0;k<8;k++){
+       const yy=-.59+k*.16;
+       ctx.beginPath();ctx.moveTo(side*.12,yy);
+       ctx.bezierCurveTo(side*(.35+Math.sin(k)*.08),yy-.12,side*(.66+Math.cos(k)*.06),yy+.12,side*(.78-Math.sin(k)*.05),yy+.02);
+       ctx.stroke();
+     }
+   }
+   ctx.restore();
+   // Neural web clipped to brain silhouette.
+   ctx.save();
+   ctx.beginPath();
+   ctx.moveTo(cx,cy-h*.42);
+   ctx.bezierCurveTo(cx-w*.28,cy-h*.55,cx-w*.43,cy-h*.30,cx-w*.38,cy+h*.05);
+   ctx.bezierCurveTo(cx-w*.40,cy+h*.34,cx-w*.20,cy+h*.45,cx,cy+h*.36);
+   ctx.bezierCurveTo(cx+w*.20,cy+h*.45,cx+w*.40,cy+h*.34,cx+w*.38,cy+h*.05);
+   ctx.bezierCurveTo(cx+w*.43,cy-h*.30,cx+w*.28,cy-h*.55,cx,cy-h*.42);
+   ctx.closePath();ctx.clip();
+   edges.forEach(([a,b,alpha])=>{
+     const p=nodes[a],q=nodes[b],x1=p.x*w,y1=p.y*h,x2=q.x*w,y2=q.y*h;
+     ctx.strokeStyle=`rgba(255,54,73,${alpha*.48})`;ctx.lineWidth=.65;
+     ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+   });
+   nodes.forEach((p,i)=>{
+     const x=p.x*w,y=p.y*h,glow=(.28+.72*(.5+.5*Math.sin(t*.002*p.pulse+p.phase)));
+     ctx.beginPath();ctx.arc(x,y,1+glow*1.15,0,Math.PI*2);
+     ctx.fillStyle=`rgba(255,${Math.floor(55+glow*95)},${Math.floor(65+glow*80)},${.35+glow*.65})`;ctx.fill();
+     if(glow>.91){ctx.beginPath();ctx.arc(x,y,4+glow*2,0,Math.PI*2);ctx.fillStyle='rgba(255,55,75,.10)';ctx.fill();}
+   });
+   signals.forEach(s=>{
+     const p=nodes[s.a],q=nodes[s.b],x=(p.x+(q.x-p.x)*s.t)*w,y=(p.y+(q.y-p.y)*s.t)*h;
+     const g=ctx.createRadialGradient(x,y,0,x,y,8);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,90,105,.95)');g.addColorStop(1,'rgba(255,25,50,0)');
+     ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
+     s.t+=s.speed;
+   });
+   ctx.restore();
+   signals=signals.filter(s=>s.t<1);
+   if(Math.random()<.20)fireSignal();
+   // White-grey holographic scan marks and centre fissure.
+   ctx.strokeStyle='rgba(226,231,239,.24)';ctx.lineWidth=.7;ctx.setLineDash([3,7]);
+   ctx.beginPath();ctx.moveTo(cx,cy-h*.47);ctx.lineTo(cx,cy+h*.42);ctx.stroke();ctx.setLineDash([]);
+   const scanY=((t*.035)%(h+20))-10;
+   ctx.strokeStyle='rgba(235,239,245,.17)';ctx.beginPath();ctx.moveTo(w*.12,scanY);ctx.lineTo(w*.88,scanY);ctx.stroke();
+   raf=requestAnimationFrame(draw);
+ }
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){resize();draw(0);cancelAnimationFrame(raf);}
+ else {resize();raf=requestAnimationFrame(draw);window.addEventListener('resize',resize);}
+})();
+
 function showPage(id,btn){document.querySelectorAll('main').forEach(x=>x.classList.add('hidden'));['overview','home','assistant','system'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function openLink(url){window.open(url,'_blank','noopener');}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
