@@ -1,5 +1,5 @@
-/* J.A.R.V.I.S. Dashboard — unified service worker v3.3 */
-const CACHE_NAME = "jarvis-dashboard-v3-3";
+/* J.A.R.V.I.S. Dashboard — unified service worker v3.3.1 */
+const CACHE_NAME = "jarvis-dashboard-v3-3-1";
 const CORE_FILES = ["./","./index.html","./brain-core.jpg","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE_FILES)).then(()=>self.skipWaiting()));

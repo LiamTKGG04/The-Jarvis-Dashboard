@@ -146,7 +146,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 <section id="system" class="hidden">
  <div class="section-head">SYSTEM INFORMATION <small>LOCAL DASHBOARD</small></div>
- <div class="panel"><b>Dashboard version</b><p>3.3 · Hands-free command flow</p></div>
+ <div class="panel"><b>Dashboard version</b><p>3.3.1 · Navigation hotfix</p></div>
  <div class="panel"><b>Local device time</b><p id="liveClock">Checking device time…</p></div>
  <div class="panel"><b>Current limitations</b><p>No always-listening wake word, direct Alexa device API connection, or live device telemetry yet. These require separate supported integrations.</p></div>
  <div class="panel"><b>Privacy</b><p>This dashboard does not collect or transmit your commands. External links open the relevant service when selected.</p></div>
@@ -220,7 +220,7 @@ function localCommand(raw){
  }
  return false;
 }
-async async function processAssistantCommand(){
+async function processAssistantCommand(){
  const input=document.getElementById('voiceText');
  const text=input.value.trim();
  if(!text){toast('Speak or type an instruction first.');return;}
